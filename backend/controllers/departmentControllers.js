@@ -101,7 +101,7 @@ export const deleteDepartment = (req, res) => {
     try {
         const { id } = req.params;
 
-        const query = "DELETE FROM department WHERE DepID = ?";
+        const query = "DELETE FROM department WHERE depID = ?";
 
         db.query(query, [id], (err, result) => {
 
