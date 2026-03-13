@@ -58,3 +58,29 @@ export const adminLogin = (req, res) => {
         })
     }
 }
+
+export const adminLogout = (req, res) => {
+    try {
+        req.session.destroy((err) => {
+            if(err){
+                return res.status(400).json({
+                    success: false,
+                    message: "Logout Failed!"
+                })
+            }
+
+            res.clearCookie('connect.sid');
+
+            res.status(200).json({
+                success: true,
+                message: 'User Logged out Successfully'
+            })
+        })
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({
+            success: false,
+            message: "System Error"
+        })
+    }
+}

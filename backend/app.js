@@ -4,6 +4,7 @@ import db from "./config/db.js";
 import userRoutes from './routes/userRoutes.js';
 import session from 'express-session';
 import colors from '@colors/colors'
+import departmentRoutes from './routes/departmentRoutes.js'
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.get('/', (req, res) => {
 })
 
 app.use('/user', userRoutes);
+app.use('/department', departmentRoutes);
 
 app.listen(port, () => {
     console.log(colors.blue(`App running on port : ${port}`));

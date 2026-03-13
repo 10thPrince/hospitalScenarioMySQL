@@ -1,8 +1,11 @@
 import e from "express";
-import { adminLogin } from "../controllers/userControllers.js";
+import { adminLogin, adminLogout } from "../controllers/userControllers.js";
+import { adminProtect } from "../middlewares/adminMiddleware.js";
 
 const router = e.Router();
 
-router.post('/admin', adminLogin);
+router.post('/admin/login', adminLogin);
+router.get('/admin/logout', adminProtect, adminLogout);
+
 
 export default router

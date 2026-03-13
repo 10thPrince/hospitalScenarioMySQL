@@ -2,7 +2,7 @@
 
 
 export const adminProtect = (req, res, next) => {
-    if(req.sessio.admin) {
+    if(req.session.admin) {
         next();
     }else{
         res.status(401).json({
