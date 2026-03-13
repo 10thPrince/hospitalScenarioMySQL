@@ -5,7 +5,8 @@ import userRoutes from './routes/userRoutes.js';
 import session from 'express-session';
 import colors from '@colors/colors'
 import departmentRoutes from './routes/departmentRoutes.js';
-import postRoutes from './routes/postRoutes.js'
+import postRoutes from './routes/postRoutes.js';
+import cors from 'cors';
 
 dotenv.config();
 
@@ -23,7 +24,7 @@ app.use(
         }
     })
 )
-
+app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
