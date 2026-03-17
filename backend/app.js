@@ -6,6 +6,8 @@ import session from 'express-session';
 import colors from '@colors/colors'
 import departmentRoutes from './routes/departmentRoutes.js';
 import postRoutes from './routes/postRoutes.js';
+import staffRoutes from './routes/staffRoutes.js';
+import recruitmentRoutes from './routes/recruitmentRoutes.js';
 import cors from 'cors';
 
 dotenv.config();
@@ -24,7 +26,15 @@ app.use(
         }
     })
 )
-app.use(cors());
+// app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+  ],
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true                  
+}));
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -37,6 +47,8 @@ app.get('/', (req, res) => {
 app.use('/user', userRoutes);
 app.use('/department', departmentRoutes);
 app.use('/post', postRoutes);
+app.use('/staff', staffRoutes);
+app.use('/recruitment', recruitmentRoutes);
 
 app.listen(port, () => {
     console.log(colors.blue(`App running on port : ${port}`));

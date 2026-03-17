@@ -1,10 +1,10 @@
 import api from '../api/axios'
 
 const postService = {
-  getAll: () => api.get('/posts'),
-  create: (data) => api.post('/posts', data),
-  update: (id, data) => api.put(`/posts/${id}`, data),
-  delete: (id) => api.delete(`/posts/${id}`),
+  getAll: () => api.get('/post'),
+  create: (data) => api.post('/post', data),
+  update: (id, data) => api.put(`/post/${id}`, data),
+  delete: (id) => api.delete(`/post/${id}`),
 }
 
 export default postService

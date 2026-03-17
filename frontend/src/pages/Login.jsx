@@ -32,9 +32,7 @@ const Login = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-900 to-indigo-900 flex items-center justify-center">
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md mx-4 p-10">
         <div className="text-center mb-10">
-          <div className="mx-auto w-20 h-20 bg-blue-100 text-blue-600 rounded-3xl flex items-center justify-center text-5xl mb-6">
-            🏥
-          </div>
+          
           <h1 className="text-4xl font-bold text-gray-900">Hospital HR</h1>
           <p className="text-gray-500 mt-2">Admin Login</p>
         </div>
@@ -47,7 +45,7 @@ const Login = () => {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-blue-500 text-lg"
-              placeholder="admin"
+              placeholder=""
               required
             />
           </div>

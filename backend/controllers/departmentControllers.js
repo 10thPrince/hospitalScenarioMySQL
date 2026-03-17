@@ -13,17 +13,9 @@ export const getAllDepartments = (req, res) => {
                     data: err
                 })
             }
-            if (result.length === 0) {
-                return res.status(400).json({
-                    success: false,
-                    message: 'No Departments Found!'
-                })
-            }
-            const departments = result;
-
             res.status(200).json({
                 success: true,
-                data: departments
+                data: result || []
             })
         })
     } catch (err) {
@@ -72,21 +64,48 @@ export const updateDeaprtment = (req, res) => {
     try {
         const { id } = req.params;
         const { depName } = req.body;
+        console.log(id)
 
-        const query = "UPDATE department SET depName = ? WHERE depID = ?";
-
-        db.query(query, [depName, id], (err, result) => {
-
+        db.query('SELECT * FROM department WHERE depID = ? LIMIT 1', [id], (err, result) => {
             if (err) {
-                return res.status(500).json(err);
+                return res.status(500).json({
+                    success: false,
+                    message: 'db error',
+                    error: err
+                });
             }
 
-            res.status(200).json({
-                success: true,
-                message: "Department updated successfully"
-            });
+            if (result.length === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: 'Invalid Id!'
+                })
+            }
 
-        });
+            if (!depName) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Please fill in the depName Field!",
+
+                })
+            }
+            const query = "UPDATE department SET depName = ? WHERE depID = ?";
+
+            db.query(query, [depName, id], (err, updateResult) => {
+
+                if (err) {
+                    return res.status(500).json(err);
+                }
+
+                res.status(200).json({
+                    success: true,
+                    message: "Department updated successfully",
+                    data: updateResult
+                });
+
+            });
+        })
+
 
     } catch (err) {
         console.log(colors.red(err));
@@ -101,20 +120,38 @@ export const deleteDepartment = (req, res) => {
     try {
         const { id } = req.params;
 
-        const query = "DELETE FROM department WHERE depID = ?";
-
-        db.query(query, [id], (err, result) => {
-
-            if (err) {
-                return res.status(500).json(err);
+        db.query('SELECT * FROM department WHERE depID = ? LIMIT 1', [id], (err, result) => {
+            if(err){
+                return res.status(500).json({
+                    success: false,
+                    message: "DB error",
+                    error: err
+                })
+            }
+            if(result.length === 0){
+                return res.status(404).json({
+                    succes: false,
+                    message: "Incvalid ID!"
+                })
             }
 
-            res.status(200).json({
-                success: true,
-                message: "Department deleted successfully"
-            });
+            const query = "DELETE FROM department WHERE depID = ?";
 
-        });
+            db.query(query, [id], (err, deleteResult) => {
+
+                if (err) {
+                    return res.status(500).json(err);
+                }
+
+                res.status(200).json({
+                    success: true,
+                    message: "Department deleted successfully"
+                });
+
+            });
+        })
+
+
 
     } catch (err) {
         console.log(colors.red(err));

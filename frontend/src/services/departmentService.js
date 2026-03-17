@@ -1,10 +1,10 @@
 import api from '../api/axios'
 
 const departmentService = {
-  getAll: () => api.get('/departments/getAll'),
-  create: (data) => api.post('/departments', data),
-  update: (id, data) => api.put(`/departments/${id}`, data),
-  delete: (id) => api.delete(`/departments/${id}`),
+  getAll: () => api.get('/department/getAll'),
+  create: (data) => api.post('/department', data),
+  update: (id, data) => api.put(`/department/${id}`, data),
+  delete: (id) => api.delete(`/department/${id}`),
 }
 
 export default departmentService

@@ -2,6 +2,11 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import authService from '../services/authService'
 
+const linkClass = ({ isActive }) =>
+  `flex items-center gap-3 px-6 py-4 rounded-2xl text-lg transition-all ${
+    isActive ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-900'
+  }`
+
 const Sidebar = () => {
   const { logout: contextLogout } = useAuth()
   const navigate = useNavigate()
@@ -26,41 +31,23 @@ const Sidebar = () => {
       </div>
 
       <nav className="flex-1 px-4 py-6 space-y-1">
-        <NavLink
-          to="/dashboard"
-          className={({ isActive }) =>
-            `flex items-center gap-3 px-6 py-4 rounded-2xl text-lg transition-all ${
-              isActive
-                ? 'bg-slate-800 text-white'
-                : 'text-slate-300 hover:bg-slate-900'
-            }`
-          }
-        >
-          📊 Dashboard
+        <NavLink to="/dashboard" className={linkClass}>
+          Dashboard
         </NavLink>
-        <NavLink
-          to="/departments"
-          className={({ isActive }) =>
-            `flex items-center gap-3 px-6 py-4 rounded-2xl text-lg transition-all ${
-              isActive
-                ? 'bg-slate-800 text-white'
-                : 'text-slate-300 hover:bg-slate-900'
-            }`
-          }
-        >
-          🏥 Departments
+        <NavLink to="/departments" className={linkClass}>
+          Departments
         </NavLink>
-        <NavLink
-          to="/posts"
-          className={({ isActive }) =>
-            `flex items-center gap-3 px-6 py-4 rounded-2xl text-lg transition-all ${
-              isActive
-                ? 'bg-slate-800 text-white'
-                : 'text-slate-300 hover:bg-slate-900'
-            }`
-          }
-        >
-          💼 Job Posts
+        <NavLink to="/posts" className={linkClass}>
+          Job Posts
+        </NavLink>
+        <NavLink to="/staff" className={linkClass}>
+          Staff
+        </NavLink>
+        <NavLink to="/recruitment" className={linkClass}>
+          Recruitment
+        </NavLink>
+        <NavLink to="/users" className={linkClass}>
+          Users
         </NavLink>
       </nav>
 
@@ -69,7 +56,7 @@ const Sidebar = () => {
           onClick={handleLogout}
           className="w-full flex items-center justify-center gap-3 bg-red-600/10 hover:bg-red-600/20 text-red-400 py-4 rounded-2xl font-medium transition-all"
         >
-          🚪 Logout
+          Logout
         </button>
       </div>
     </div>
